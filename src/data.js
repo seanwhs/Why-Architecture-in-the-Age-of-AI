@@ -20,7 +20,7 @@ export const whyNow = [
 ]
 
 export const failures = [
-  { id: "f1", title: "Knight Capital (2012)", tag: "Deployment", lesson: "A partial rollout left old code active on one server and repurposed a flag. The firm lost roughly $440M in about 45 minutes. Lesson: automated systems need safe deployment, kill switches and consistency checks. An AI agent that deploys code needs those same rails, plus more.", fix: "Immutable, staged deploys; automatic halt on anomalous order flow." },
+  { id: "f1", title: "Knight Capital (2012)", tag: "Deployment", lesson: "A partial rollout left old code active on one server and repurposed a flag. The firm lost over $460M; the faulty orders were sent in about 45 minutes. Lesson: automated systems need safe deployment, kill switches and consistency checks. An AI agent that deploys code needs those same rails, plus more.", fix: "Immutable, staged deploys; automatic halt on anomalous order flow." },
   { id: "f2", title: "Boeing 737 MAX MCAS", tag: "Single point of failure", lesson: "An automated flight-control feature relied on a single angle-of-attack sensor input and was poorly disclosed to pilots. Lesson: automation with authority needs redundancy, clear human override and honest operator understanding.", fix: "Redundant inputs, disagreement alerts, explicit human-in-the-loop controls." },
   { id: "f3", title: "Air Canada chatbot ruling (2024)", tag: "Accountability", lesson: "A tribunal held the airline responsible for wrong refund-policy information its chatbot gave a customer. The company cannot disown its AI's statements.", fix: "Ground answers in versioned policy, cite the source, escalate edge cases to staff." },
   { id: "f4", title: "Samsung code leak via chatbot (2023)", tag: "Data governance", lesson: "Employees pasted proprietary source code into a public AI tool. Policy alone did not stop it. Architecture (approved gateways, DLP, private deployments) does.", fix: "Central AI gateway with redaction, logging and approved model endpoints." },
@@ -127,3 +127,21 @@ export const decisions = [
   ["Operations", "How do we roll back?", "Silent catches, no runbook"],
 ]
 export const checklist = ["Diagram updated, every arrow labelled", "Data owner named", "Contracts and error cases defined", "Latency and availability targets set", "Permissions and retry rules stated", "Rollback plan written", "Rules enforced in CI, not just in prose"]
+
+export const sources = {
+  f1: ["SEC press release, 2013", "https://www.sec.gov/news/press-release/2013-222"],
+  f2: ["FAA return-to-service summary, 2020", "https://www.faa.gov/sites/faa.gov/files/2022-08/737_RTS_Summary.pdf"],
+  f3: ["Moffatt v. Air Canada, 2024 BCCRT 149", "https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do"],
+  f4: ["TechCrunch, May 2023", "https://techcrunch.com/2023/05/03/ai-is-just-someone-elses-computer"],
+  f6: ["Zillow Group 10-K, 2021", "https://www.sec.gov/Archives/edgar/data/1617640/000161764022000013/z-20211231.htm"],
+  f8: ["CrowdStrike root cause analysis", "https://www.crowdstrike.com/en-us/blog/channel-file-291-rca-available/"],
+  f13: ["The Register, July 2025", "https://www.theregister.com/software/2025/07/21/vibe_coding_service_replit_deleted_production_database/719783"],
+}
+
+export const flow = [["Model proposes", "Probabilistic, holds no credentials"], ["Policy verifies", "Deterministic rules and limits"], ["Human approves", "Named and authenticated"], ["System executes", "Scoped, reversible pipeline"], ["Ledger records", "Append-only, hash-chained"]]
+
+export const lessNeeded = [
+  ["Throwaway prototypes", "If it holds no real data and will be deleted, a single script is enough. Revisit before anyone depends on it."],
+  ["Read-only, low-stakes helpers", "A drafting aid whose output a person rewrites needs little more than access control."],
+  ["Small internal tools", "One codebase, one database and backups often beat services, queues and agent loops."],
+]
